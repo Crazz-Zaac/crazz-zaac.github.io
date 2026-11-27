@@ -12,37 +12,29 @@ interface ExperienceItem {
 const EXPERIENCES: ExperienceItem[] = [
   {
     period: "Dec 2024 — Present",
-    title: "Working Student (Data Analyst)",
+    title: "Working Student — Data Science / Machine Learning",
     company: "Primetals Technologies",
     companyUrl: "https://www.primetals.com/",
     description:
-      "Applying AI and machine learning techniques to industrial data analytics. Working with large-scale datasets in Python to support insight generation, process understanding, and operational improvement.",
-    skills: ["Python", "AI/ML", "Data Analysis", "Pandas"],
+      "Building data-science workflows for computer vision and time-series analytics on industrial sensor data. Benchmarked anomaly-detection methods across 35+ open time-series datasets and designed a two-stage motif search (SAX candidate filtering, then exact STUMPY matching) for an in-house real-time anomaly-detection system.",
+    skills: ["Python", "Time Series", "Anomaly Detection", "STUMPY", "Computer Vision"],
   },
   {
     period: "May 2024 — Jan 2025",
-    title: "Working Student (Data Analyst)",
-    company: "Forschungszentrum Jülich",
+    title: "Working Student",
+    company: "Forschungszentrum Jülich (HIERN)",
     companyUrl: "https://www.fz-juelich.de/en",
     description:
-      "Analyzed scientific research data using MySQL, Python, Bash, and Jupyter Notebooks. Built reproducible workflows for processing, visualization, and exploratory analysis.",
-    skills: ["MySQL", "Python", "Bash Scripting", "Jupyter Notebook"],
+      "Developed an inventory and privilege-management system for laboratory experiments, with controlled user access and automated database backups. Connected JupyterHub to the experiment database (MySQL) so researchers could submit, replicate, and track experiments.",
+    skills: ["Python", "MySQL", "JupyterHub", "Database Design"],
   },
   {
     period: "Jul 2021 — Oct 2021",
-    title: "Backend Intern",
-    company: "Wiseyak Solution, Pvt Ltd.",
+    title: "Data Science Intern",
+    company: "Wiseyak Inc.",
     description:
-      "Developed backend services and APIs using DGraph and Clojure. Built and maintained GraphQL endpoints for data querying and manipulation.",
-    skills: ["DGraph", "Clojure", "GraphQL", "DGraph Query"],
-  },
-  {
-    period: "Mar 2021 — Apr 2021",
-    title: "Front-End Developer",
-    company: "treeleaf.ai",
-    description:
-      "Built front-end web interfaces using Django templating, Python, and modern web technologies. Collaborated with the AI team to integrate machine learning model outputs into user-facing applications.",
-    skills: ["Django", "Python", "HTML", "JavaScript", "CSS"],
+      "Wrote graph queries (GraphQL/DQL) on HL7 FHIR data for the clinical dashboard and automated discharge-summary reports of WiseMD, an AI-supported electronic medical records platform. Implemented follow-up classification logic in Clojure.",
+    skills: ["GraphQL", "DQL", "HL7 FHIR", "Clojure"],
   },
 ]
 

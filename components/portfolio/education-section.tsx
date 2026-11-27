@@ -3,26 +3,23 @@ interface EducationItem {
   degree: string
   institution: string
   institutionUrl?: string
+  detail?: string
 }
 
 const EDUCATION: EducationItem[] = [
   {
-    period: "April 2023 — Present",
+    period: "2023 — 2026",
     degree: "MSc. Data Science",
     institution: "Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)",
     institutionUrl: "https://www.fau.eu/",
+    detail: "Thesis: Structured Extraction of Retrospective MIMIC-IV Studies",
   },
   {
     period: "2016 — 2020",
     degree: "BSc. Computer Science and Information Technology",
-    institution: "College of Applied Business, Tribhuvan University",
+    institution: "Tribhuvan University",
     institutionUrl: "https://www.cab.edu.np/",
-  },
-  {
-    period: "2013 — 2015",
-    degree: "+2 Computer Science",
-    institution: "Bagmati Modern College",
-    institutionUrl: "https://bagmaticollege.edu.np/",
+    detail: "First Division — 73.98%",
   },
 ]
 
@@ -46,6 +43,7 @@ function EducationCard({
   degree,
   institution,
   institutionUrl,
+  detail,
 }: EducationItem) {
   return (
     <div className="group relative flex flex-col lg:flex-row gap-4 lg:gap-6 rounded-md p-4 -mx-4 transition-all duration-300 hover:bg-secondary/45 hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)]">
@@ -65,6 +63,9 @@ function EducationCard({
           </a>
         ) : (
           <p className="text-sm text-muted-foreground">{institution}</p>
+        )}
+        {detail && (
+          <p className="text-sm text-muted-foreground/80 leading-relaxed">{detail}</p>
         )}
       </div>
     </div>

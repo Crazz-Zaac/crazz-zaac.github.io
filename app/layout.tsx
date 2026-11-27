@@ -17,7 +17,7 @@ const _jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'Rabin BK | Portfolio',
   description:
-    'Portfolio of Rabin BK - MSc Data Science student focused on applied machine learning, data analytics, and research-driven software.',
+    'Portfolio of Rabin BK - Data Scientist and MSc Data Science student focused on trustworthy ML for clinical data, LLMs and retrieval, time-series analytics, and evaluation.',
   icons: {
     icon: '/favicon.svg',
   },

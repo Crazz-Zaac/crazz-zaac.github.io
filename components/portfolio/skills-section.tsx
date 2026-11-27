@@ -2,20 +2,28 @@ import { SkillIcon, icons } from "@/components/icons/skill-icons"
 
 const SKILL_GROUPS = [
   {
+    category: "Programming",
+    items: ["Python", "SQL", "Bash", "LaTeX"],
+  },
+  {
+    category: "Machine Learning",
+    items: ["PyTorch", "TensorFlow", "Scikit-learn", "Hugging Face", "OpenCV"],
+  },
+  {
+    category: "LLMs & Retrieval",
+    items: ["Ollama", "Qdrant", "BM25", "Dense Retrieval", "RAGAS", "Langdock"],
+  },
+  {
+    category: "Data & Time Series",
+    items: ["MIMIC-IV", "HL7 FHIR", "Time Series", "Anomaly Detection", "STUMPY", "SAX", "Missing-Data Analysis"],
+  },
+  {
+    category: "ML Systems",
+    items: ["Docker", "Apptainer", "Slurm (HPC)", "Git", "GitHub Actions", "GitLab CI/CD", "FastAPI", "Flask", "Streamlit", "Label Studio"],
+  },
+  {
     category: "Languages",
-    items: ["Python", "C++", "C", "SQL"],
-  },
-  {
-    category: "ML / Data",
-    items: ["PyTorch", "Keras", "Pandas", "NumPy", "Seaborn", "Matplotlib", "Scikit-learn", "OpenCV"],
-  },
-  {
-    category: "Web & Backend",
-    items: ["Django", "FastAPI", "Pydantic", "SQLAlchemy", "SQLModel", "Alembic", "Streamlit", "HTML", "CSS"],
-  },
-  {
-    category: "Tools",
-    items: ["Git", "Linux", "Bash", "MySQL", "Docker", "LaTeX", "Jupyter", "VS Code", "Postman"],
+    items: ["English (C1)", "German (B1)", "Nepali (Native)"],
   },
 ]
 
