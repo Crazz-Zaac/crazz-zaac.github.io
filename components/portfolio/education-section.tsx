@@ -1,9 +1,12 @@
+import { ArrowRight } from "lucide-react"
+
 interface EducationItem {
   period: string
   degree: string
   institution: string
   institutionUrl?: string
   detail?: string
+  link?: { label: string; href: string }
 }
 
 const EDUCATION: EducationItem[] = [
@@ -13,13 +16,15 @@ const EDUCATION: EducationItem[] = [
     institution: "Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU)",
     institutionUrl: "https://www.fau.eu/",
     detail: "Thesis: Structured Extraction of Retrospective MIMIC-IV Studies",
+    link: { label: "Read the thesis", href: "#research" },
   },
   {
     period: "2016 — 2020",
     degree: "BSc. Computer Science and Information Technology",
     institution: "Tribhuvan University",
     institutionUrl: "https://www.cab.edu.np/",
-    detail: "First Division — 73.98%",
+    detail: "First Division — 73.98% · Final year project: Nepali Number Plate Recognition using SVM",
+    link: { label: "Read the project report", href: "#research" },
   },
 ]
 
@@ -44,6 +49,7 @@ function EducationCard({
   institution,
   institutionUrl,
   detail,
+  link,
 }: EducationItem) {
   return (
     <div className="group relative flex flex-col lg:flex-row gap-4 lg:gap-6 rounded-md p-4 -mx-4 transition-all duration-300 hover:bg-secondary/45 hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)]">
@@ -66,6 +72,15 @@ function EducationCard({
         )}
         {detail && (
           <p className="text-sm text-muted-foreground/80 leading-relaxed">{detail}</p>
+        )}
+        {link && (
+          <a
+            href={link.href}
+            className="mt-1 inline-flex w-fit items-center gap-1 text-xs font-semibold text-primary/90 hover:text-primary transition-colors duration-200"
+          >
+            {link.label}
+            <ArrowRight className="size-3.5" />
+          </a>
         )}
       </div>
     </div>

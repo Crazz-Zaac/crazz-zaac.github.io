@@ -2,6 +2,7 @@ import { Sidebar } from "@/components/portfolio/sidebar"
 import { AboutSection } from "@/components/portfolio/about-section"
 import { ExperienceSection } from "@/components/portfolio/experience-section"
 import { EducationSection } from "@/components/portfolio/education-section"
+import { ResearchSection } from "@/components/portfolio/research-section"
 import { ProjectsSection } from "@/components/portfolio/projects-section"
 import { Footer } from "@/components/portfolio/footer"
 import { SpotlightCursor } from "@/components/portfolio/spotlight-cursor"
@@ -35,6 +36,9 @@ export default function Home() {
               </SectionCard>
               <SectionCard>
                 <EducationSection />
+              </SectionCard>
+              <SectionCard>
+                <ResearchSection />
               </SectionCard>
               <SectionCard>
                 <section id="skills" className="scroll-mt-24" aria-label="Skills">

@@ -6,6 +6,7 @@ const NAV_ITEMS = [
   { id: "about", label: "ABOUT" },
   { id: "experience", label: "EXPERIENCE" },
   { id: "education", label: "EDUCATION" },
+  { id: "research", label: "RESEARCH" },
   { id: "skills", label: "SKILLS" },
   { id: "projects", label: "PROJECTS" },
   { id: "github", label: "GITHUB" },
