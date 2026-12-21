@@ -15,7 +15,12 @@ interface PinnedRepo {
   topics: string[]
 }
 
-const FEATURED_PROJECTS: PinnedRepo[] = [
+interface FeaturedRepo extends PinnedRepo {
+  /** Insert directly before this pinned repo (case-insensitive). Omitted = pin to the top. */
+  before?: string
+}
+
+const FEATURED_PROJECTS: FeaturedRepo[] = [
   {
     name: "llm-driven-clinical-study-analysis",
     description:
@@ -26,6 +31,18 @@ const FEATURED_PROJECTS: PinnedRepo[] = [
     forks: 0,
     language: { name: "Python", color: "#3572A5" },
     topics: ["llm", "clinical-research", "data-analysis", "machine-learning", "healthcare-ai"],
+  },
+  {
+    name: "MonalLab",
+    description:
+      "A local-first reader for research papers: highlight as you read, then search your own highlights by meaning rather than keywords. Every annotation stays in plain files on your machine.",
+    url: "https://github.com/Crazz-Zaac/MonalLab",
+    homepageUrl: "https://monallab.com",
+    stars: 1,
+    forks: 1,
+    language: { name: "Python", color: "#3572A5" },
+    topics: ["annotation-tool", "annotations", "ocr-recognition", "research", "research-tools"],
+    before: "yugantar",
   },
 ]
 
@@ -129,11 +146,37 @@ export function ProjectsSection() {
 }
 
 function mergeFeaturedRepos(repos: PinnedRepo[]): PinnedRepo[] {
-  const featuredNames = new Set(FEATURED_PROJECTS.map((repo) => repo.name))
-  return [
-    ...FEATURED_PROJECTS,
-    ...repos.filter((repo) => !featuredNames.has(repo.name)),
-  ].slice(0, 6)
+  const featuredNames = new Set(
+    FEATURED_PROJECTS.map((repo) => repo.name.toLowerCase()),
+  )
+
+  // Drop fetched copies of anything curated above, so a repo never renders twice.
+  const rest = repos.filter((repo) => !featuredNames.has(repo.name.toLowerCase()))
+
+  // Featured repos without an anchor stay pinned to the top, in declaration order.
+  const merged: PinnedRepo[] = FEATURED_PROJECTS.filter((repo) => !repo.before).map(
+    ({ before: _before, ...repo }) => repo,
+  )
+
+  for (const repo of rest) {
+    for (const featured of FEATURED_PROJECTS) {
+      if (featured.before?.toLowerCase() === repo.name.toLowerCase()) {
+        const { before: _before, ...entry } = featured
+        merged.push(entry)
+      }
+    }
+    merged.push(repo)
+  }
+
+  // An anchor that is no longer pinned on GitHub would otherwise vanish: append it.
+  for (const featured of FEATURED_PROJECTS) {
+    const { before, ...entry } = featured
+    if (before && !merged.some((repo) => repo.name === entry.name)) {
+      merged.push(entry)
+    }
+  }
+
+  return merged.slice(0, 6)
 }
 
 function PinnedRepoCard({ repo }: { repo: PinnedRepo }) {
